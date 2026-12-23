@@ -1,0 +1,95 @@
+:root{--ink:#392c40;--plum:#704276;--muted:#756778;--line:#eadfe5;--rose:#f7ebf0;font:16px/1.7 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:#fffaf6}
+*{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+[hidden],.hidden,.hidden-by-mode,.recommended-hidden{display:none!important}
+body{margin:0;padding:0 16px calc(106px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at top left,#f8edf2,transparent 55%)}
+header,main,nav{max-width:980px;margin:auto}
+header,header button,.character-preview,#answer,#partner,.actions,.choices,.mode-switch,#manage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:16px 0}
+button,a,.linkbtn,summary,.choice,.avatar-option{cursor:pointer;color:var(--plum);font-weight:700;touch-action:manipulation}
+button,.linkbtn{background:white;border:1px solid var(--line);padding:10px 16px;border-radius:14px;font:inherit;font-weight:700;min-height:46px;text-decoration:none;display:inline-block}
+button:hover,.choice:hover,.avatar-option:hover{border-color:#b9839a;box-shadow:0 3px 14px #61385d14}
+:focus-visible,.avatar-option:focus-within{outline:3px solid #be7466;outline-offset:3px}
+.page:focus{outline:0}
+header button{display:flex;border:0;background:none;padding:0;line-height:1.3;text-align:left;font-size:18px;gap:9px}
+header small{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+header button+button{border:1px solid #dbcad4;border-radius:50%;width:36px;min-height:36px;justify-content:center}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:1.55rem}h2{font-size:1.25rem;margin-top:22px}
+.hero{background:#fff1dd url(friends.jpg) center 40%/cover;border-radius:28px;padding:5% 4%;box-shadow:0 8px 30px #9567470f}
+.hero small{font-weight:bold;letter-spacing:.14em;color:#975644}
+.hero h1{font:700 clamp(16px,3.55vw,36px)/1.55 "Yu Mincho","Hiragino Mincho ProN",serif;color:#502f50;letter-spacing:.01em;margin:10px 0 22px}
+.primary,#generate,#goToConsult,#saveProfile,#copy{color:white;background:var(--plum);border-color:transparent;box-shadow:0 4px 12px #693d6920;padding:13px 22px}
+.primary:hover,#generate:hover,#copy:hover,#goToConsult:hover{background:#572c5c}
+.soft,#generate,#goToConsult,#fastSave,#partner{width:100%;margin-top:12px}
+.soft,#fastSave{background:var(--rose);border:none}
+.flow,.hint,.small,.role-hint,.profile-disclosure-note,.character-fit,.save-indicator{font-size:14px;color:var(--muted);font-weight:400}
+.flow{text-align:center;margin:15px 0 26px}
+.chips{display:flex;gap:8px;margin:15px 0;overflow:auto;padding:4px;scrollbar-width:thin}
+.chips button{white-space:nowrap;flex:none;border-radius:99px;font-size:14px}
+#compare button{display:flex;align-items:center;gap:9px;padding:5px 16px 5px 6px;flex:1 0 auto}
+#compare img{width:48px;height:48px}
+img{object-fit:cover;max-width:100%;border-radius:20%}
+#compare img,#answer img,.preview-portrait,.avatar-option img{border-radius:50%}
+[aria-pressed=true],.choice:has(:checked),.avatar-option:has(:checked){background:#f6e9f4;border-color:var(--plum);color:#59325c}
+.scene,.studio-detail,.consult-section,#result,#information,.notice,#options,.sample-reply{padding:22px;background:white;border:1px solid var(--line);border-radius:22px;margin:14px 0}
+.scene{text-align:right;background:linear-gradient(120deg,#fff,#fff4eb)}
+.question,#answer p{display:inline-block;padding:12px 18px;border-radius:18px 18px 4px 18px;background:#f2e6f4}
+#answer,#partner,.character-preview{flex-wrap:nowrap;text-align:left}
+#answer img{width:92px;height:92px;flex-shrink:0}
+#answer p{border-radius:18px 18px 18px 4px;background:white;box-shadow:0 3px 18px #6335500d;margin:0}
+#answer strong{display:block;color:var(--plum);font-size:14px}
+#talk{margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;z-index:5;background:#fffdfcf7;border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -4px 25px #48204709;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:2px;border:none;font-size:13px;padding:6px 0;background:none;color:var(--muted);width:19%}
+nav svg{width:23px;height:23px}
+nav [aria-current=page]{background:var(--rose);color:var(--plum)}
+#people,#savedCharacterTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,45%),1fr));gap:12px}
+.avatar-option{position:relative;border:1px solid var(--line);border-radius:20px;padding:18px 9px;background:white;display:flex;align-items:center;flex-direction:column;gap:5px;text-align:center}
+.avatar-option input{position:absolute;opacity:0}
+.avatar-option img{width:96px;height:96px;display:block}
+.page:not(#home,#gallery,#library){max-width:720px;margin:auto}
+#partner img{width:56px;height:56px}
+#partner div{flex:1}
+#partner p,.character-preview p{font-size:14px;font-weight:400;margin:0}
+.sample-reply,.notice{background:#fff6ef;border:none;padding:16px}
+fieldset{border:0;margin:14px 0;padding:0}
+legend,.title,label[for]{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{font:inherit;color:inherit;accent-color:var(--plum);max-width:100%}
+input:not([type=checkbox],[type=radio]),select,textarea{display:block;width:100%;background:#fffdfb;border:1px solid #d8cad4;border-radius:12px;padding:11px;margin-bottom:9px}
+textarea{min-height:100px;resize:vertical}
+#problem{min-height:165px}
+.choice{border:1px solid var(--line);padding:9px 12px;border-radius:13px;font-size:14px}
+details{border-top:1px solid var(--line);margin:10px 0}
+summary{padding:14px 0}
+.actions,.mode-switch{margin:12px 0}
+.actions>*,.mode-switch button{flex:1 1 135px;text-align:center}
+.status,.save-indicator,#profileStatus{color:var(--plum);font-weight:bold}
+#prompt{white-space:pre-wrap;max-height:34vh;overflow:auto;padding:14px;border-radius:15px;background:#f8f5f7;font-size:14px;margin:12px 0}
+#startGuide strong{font-size:20px}
+#reset,#clearProfiles,.is-error{color:#9f3644}
+button:disabled{opacity:.6;cursor:default}
+#quickGenderField .hint,#customModeHint,#characterSwitchHint,.character-name-field .hint{display:none}
+@media(max-width:650px){
+body{padding-inline:12px}
+header{padding:10px 0}header button{font-size:15px}
+.hero{border-radius:19px;padding:7% 3%;background-size:cover;background-position:54% 40%}
+.hero h1{font-size:4.05vw;line-height:1.7;margin:6px 0 14px;letter-spacing:-.04em}
+.hero small,.flow{font-size:clamp(10px,2.95vw,14px)}
+.hero .primary{font-size:3.2vw;padding:9px 11px;min-height:40px;border-radius:12px}
+.flow{margin-bottom:16px}
+h2{font-size:18px;margin:14px 0 5px}
+#compare{gap:4px;overflow:visible}
+#compare button{font-size:12px;flex:1;display:grid;padding:5px 0;justify-items:center;border-radius:15px;gap:3px}
+#compare img{width:40px;height:40px}
+.scene,.studio-detail,.consult-section,#result,#information,#options{padding:14px;border-radius:18px}
+.scene{font-size:14px}
+#answer{gap:6px;align-items:start}
+#answer img{width:52px;height:52px}
+#answer p,.question{padding:10px}
+#talk{width:100%}
+nav button{font-size:11px}
+.preview-portrait{width:76px;height:76px}
+.choices{gap:6px}
+.choice{padding:8px}
+#people{gap:8px}
+}
