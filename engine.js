@@ -271,6 +271,9 @@ $('fastSave').onclick=()=>{$('saveRestoreMenu').open=true;$('saveProfile').click
 $('restore').onclick=()=>{openPage('edit');$('saveRestoreMenu').open=true;$('saveRestoreMenu').querySelectorAll('details').forEach(x=>x.open=true);$('saveRestoreMenu').scrollIntoView()};
 const tiles=[...$('people').children];
 let selectedGroup=null;
+const savedMatches=document.createElement("div");
+savedMatches.className="avatar-grid";savedMatches.id="savedMatches";
+$("people").before(savedMatches);
 function filterPeople(){
  const normalize=v=>v.normalize("NFKC").toLowerCase();
  const query=normalize($("personSearch").value.trim());
@@ -279,6 +282,18 @@ function filterPeople(){
    tile.hidden=i===25||!!selectedGroup&&!selectedGroup.includes(i)||!normalize(tile.textContent).includes(query);
    if(!tile.hidden)count++;
  });
+ savedMatches.replaceChildren();
+ if(query&&!selectedGroup){
+   for(const item of readProfiles().filter(x=>normalize(x.charName+" "+(x.person||"")).includes(query))){
+     const b=document.createElement('button');b.type='button';b.textContent="保存済み　"+item.charName;
+     b.onclick=()=>{
+       if(!showAllSavedTiles){showAllSavedTiles=true;refreshSavedTiles()}
+       const match=[...$("savedCharacterTiles").querySelectorAll('button')].find(x=>x.querySelector('.who')?.textContent===item.charName);
+       if(match)match.click();else filterPeople()
+     };
+     savedMatches.append(b);count++;
+   }
+ }
  $("personCount").textContent=count?count+"人":"条件に合う相手がいません。分類や検索語を変えてください。";
 }
 $("personSearch").addEventListener("input",filterPeople);
