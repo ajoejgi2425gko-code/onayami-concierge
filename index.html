@@ -10,4 +10,37 @@
 <div class="field"><label class="title">① 今のAIに引き継ぎ文を作ってもらう</label><p class="hint">下のボタンで依頼文をコピーし、<strong>これまで相談していたチャット</strong>に送ってください。AIが会話の経緯を整理します。</p><div class="actions"><button class="secondary" id="copySummaryRequest" type="button">📋 AIへの依頼文をコピー</button></div><div aria-live="polite" class="copy-guide hidden" id="summaryCopyGuide" role="status"><strong id="summaryCopyTitle">✓ コピーしました！</strong><p id="summaryCopyMessage">次は、<strong>現在相談しているAIのチャットに戻り</strong>、コピーした文章を貼り付けて送信してください。</p><p class="hint">AIが引き継ぎ文を作成したら、その回答を下の②に貼り付けます。</p></div></div>
 <div class="field"><label class="title" for="memoryNotes">② AIが作った引き継ぎ文を貼り付ける（任意）</label><textarea id="memoryNotes" maxlength="6000" placeholder="今のAIがまとめた引き継ぎ文をここに貼り付けます。初回の相談や同じチャットで続ける場合は空欄でOKです。" rows="5"></textarea><p class="hint">キャラ設定と引き継ぎメモは自動保存されません。次回も使う場合は「キャラを保存・呼び出す」から手動保存してください。</p></div>
 <div class="field"><label class="title">③ 新しいチャットで続きを相談する</label><p class="hint">保存したキャラを呼び出して相談文を作成すると、キャラ設定と引き継ぎメモが自動で含まれます。外部AIの会話をこのアプリが自動取得することはありません。</p><div class="actions"><button class="secondary" id="exportHandoff" type="button">📋 キャラ設定＋引き継ぎ文をコピー</button></div></div><p class="status" id="handoffStatus" role="status"></p></section></details></div><div id="start"><button id="generate" type="button">相談文を作る →</button></div><p class="hint">ここでは相談文を作成します。外部AIには自動送信されません。</p></section><section class="page" id="output" hidden=""><button type="button" data-page="speak">← 相談内容を修正</button><div class="hidden" id="result"><div class="copy-guide" id="startGuide" role="status"><strong>相談文ができました</strong><p>コピーして、使いたいAIの入力欄に貼り付けてください。返事はそのAIの画面に届きます。</p></div><div class="actions"><button id="copy" type="button">📋 相談文をコピー</button><button class="secondary" id="share" type="button">共有する</button></div><div aria-live="polite" class="stale-warning hidden" id="staleWarning" role="status">設定が変わりました。「相談内容を修正」に戻り、相談文を作り直してください。</div><div aria-live="polite" class="output" id="prompt" tabindex="0"></div><p class="hint" id="privacyReminder" role="note">入力内容は端末内で処理され、運営者には送信されません。外部AIへの送信内容は、ご自身でご確認ください。</p><p class="status" id="status" role="status"></p><p class="copy-next hidden" id="copyNext" role="status">✓ コピーしました。次は下のChatGPT・Gemini・Copilotのどれかを開き、入力欄に貼り付けて送信してください。</p><details><summary>キャラ画像も渡す（任意）</summary><div class="character-image-transfer" id="characterImageTransfer" aria-label="キャラクター画像をAIに渡す"><h3>🖼️ 選んだキャラの画像もAIに渡す（任意）</h3><div class="character-image-transfer-inner"><img id="transferPortrait" alt="選択中のキャラクター画像" width="128" height="128"><div><strong id="transferCharacterName">選択中のキャラ</strong><p class="hint">相談文とは別に画像をコピーしてAIの入力欄に貼り付けるか、画像を保存して添付してください。画像は自動送信されません。</p></div></div><div class="actions"><button type="button" class="secondary" id="copyCharacterImage">📋 キャラ画像をコピー</button><button type="button" class="secondary" id="downloadCharacterImage">📥 キャラ画像を保存</button></div><p class="hint" id="characterImageStatus" role="status" aria-live="polite"></p><p class="hint">※画像コピーはHTTPS接続と対応ブラウザが必要です。コピーできない場合は「画像を保存」を使ってください。AIサービスによって画像添付の可否・操作が異なります。</p></div></details><h3>AIで相談する</h3><p class="hint">各サービスを開き、コピーした相談文を貼り付けて送信してください。自動送信はされません。</p><div class="actions"><a class="linkbtn" href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">ChatGPTを開く ↗</a><a class="linkbtn" href="https://gemini.google.com/app" rel="noopener noreferrer" target="_blank">Geminiを開く ↗</a><a class="linkbtn" href="https://copilot.microsoft.com/" rel="noopener noreferrer" target="_blank">Copilotを開く ↗</a></div></div></section><section class="page" id="library" hidden=""><h1>マイキャラ</h1><p id="empty">保存したキャラがここに並びます。まずはお気に入りの相手を選びましょう。</p><button type="button" data-page="gallery" class="primary">キャラを探す</button><button type="button" id="restore">保存・読み込み・管理 →</button><div class="saved-tiles hidden" id="savedCharacterSection"><strong>💛 保存したキャラ <span class="hint" id="savedCount">（0 / 30件）</span></strong><p class="hint">保存したキャラをタップして呼び出せます。キャラの保存と相談内容の一時保存は別々です。</p><div class="avatar-grid" id="savedCharacterTiles"></div><button aria-expanded="false" class="secondary hidden" id="toggleSavedTiles" type="button">保存したキャラをすべて見る</button></div></section><section class="page" id="settings" hidden=""><h1>使い方と設定</h1><p>好きな相手を選んで悩みを書いたら、相談文をコピー。普段お使いのAIに貼り付けて会話を始めましょう。</p><div id="information"><details class="intro-help"><summary>はじめての方へ・詳しい使い方</summary><strong>はじめての方へ：3ステップで相談</strong><div class="quick-steps"><span>① キャラを選ぶ</span><span>② 悩みを書く</span><span>③ 相談文を作ってAIに貼り付ける</span></div><p class="hint">このアプリ内でAIが回答するわけではありません。生成した相談文をコピーして、使いたいAIに送ります。</p></details><a href="https://www.ikuji.syumiwa.com/ai%e7%9b%b8%e8%ab%87%e3%82%ad%e3%83%a3%e3%83%a9%e3%82%af%e3%83%aa%e3%82%a8%e3%82%a4%e3%83%88%e3%81%ae%e4%bd%bf%e3%81%84%e6%96%b9%ef%bd%9c%e7%84%a1%e6%96%99%e3%81%a7%e8%87%aa%e5%88%86%e3%81%a0%e3%81%91/" target="_blank" rel="noopener noreferrer">📖 使い方・実践例をブログで見る ↗</a><div class="notice warning"><strong>ご利用上の注意</strong><p>AIは人間の相談相手や専門家の代わりにはなりません。医療・法律・金銭・安全に関する重要な判断は専門家に確認してください。いじめ、虐待、暴力、差し迫った危険などは信頼できる人や公的な相談窓口にも相談してください。今すぐ危険がある場合はAIの返答を待たず、地域の緊急窓口へ連絡してください。</p><p class="small">このアプリはAIに送る相談文を作成するツールです。相談内容は自動送信されず、実際の相談は利用者が選んだ外部AIサービスで行います。個人情報の取り扱いについては、利用するAIサービスの規約やプライバシーポリシーをご確認ください。なお、保存したキャラ設定と引き継ぎメモはこのブラウザ内に保存されます。</p></div></div><h2>入力内容の管理</h2><div id="manage"><button class="secondary" id="clearProblem" type="button">相談内容を消す（キャラ設定は残す）</button><button class="secondary" id="reset" type="button">すべての入力をリセット</button></div></section><span class="section-no" id="generateStepNumber" hidden="">3</span><p hidden="" id="modeGuide"></p></form></main><nav aria-label="メイン"></nav>
-<script src="./engine.js"></script><script src="./transfer.js"></script><script src="./register.js"></script></body></html>
+<script src="./engine.js"></script><script src="./transfer.js"></script><script src="./register.js"></script>
+<script>
+(() => {
+  if (!("serviceWorker" in navigator)) return;
+  const sw = navigator.serviceWorker;
+  let previous = sw.controller;
+  sw.addEventListener("controllerchange", () => {
+    const firstInstall = !previous;
+    previous = sw.controller;
+    if (firstInstall || !previous || document.getElementById("versionNotice")) return;
+    const box = document.createElement("aside");
+    box.id = "versionNotice";
+    box.setAttribute("role", "status");
+    box.style.cssText = "position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:2147483646;box-sizing:border-box;width:min(96vw,32rem);padding:12px;border:2px solid currentColor;border-radius:12px;background:white;color:#263d47;box-shadow:0 4px 20px #0002;font:16px/1.6 system-ui";
+    box.textContent = "新しい版が利用できます。入力内容を保存してから更新してください。";
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;gap:8px;margin-top:8px";
+    for (const label of ["更新する", "あとで"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.style.cssText = "flex:1;min-height:44px;border:1px solid currentColor;border-radius:8px;background:white;color:inherit;font:inherit;cursor:pointer";
+      button.onclick = () => {
+        if (label === "あとで") box.remove();
+        else if (confirm("未保存の入力は失われます。再読み込みしますか？")) location.reload();
+      };
+      actions.append(button);
+    }
+    box.append(actions);
+    document.body.append(box);
+  });
+})();
+</script>
+</body></html>
