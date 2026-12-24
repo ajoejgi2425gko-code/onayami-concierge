@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onayami-concierge-v53.0.1-audit1-guide1-full1-read2';
+const CACHE_NAME = 'onayami-concierge-v53.0.1-audit1-guide1-full1-read2-safe3';
 const CORE_ASSETS = [
   './engine.js',
   './transfer.js',
