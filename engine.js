@@ -270,6 +270,18 @@ $('goToConsult').onclick=()=>openPage('speak');
 $('fastSave').onclick=()=>{$('saveRestoreMenu').open=true;$('saveProfile').click();$('profileStatus').scrollIntoView({block:'center'})};
 $('restore').onclick=()=>{openPage('edit');$('saveRestoreMenu').open=true;$('saveRestoreMenu').querySelectorAll('details').forEach(x=>x.open=true);$('saveRestoreMenu').scrollIntoView()};
 const tiles=[...$('people').children];
+let selectedGroup=null;
+function filterPeople(){
+ const normalize=v=>v.normalize("NFKC").toLowerCase();
+ const query=normalize($("personSearch").value.trim());
+ let count=0;
+ tiles.forEach((tile,i)=>{
+   tile.hidden=i===25||!!selectedGroup&&!selectedGroup.includes(i)||!normalize(tile.textContent).includes(query);
+   if(!tile.hidden)count++;
+ });
+ $("personCount").textContent=count?count+"人":"条件に合う相手がいません。分類や検索語を変えてください。";
+}
+$("personSearch").addEventListener("input",filterPeople);
 for(const tile of tiles){
  tile.tabIndex=0;tile.setAttribute('role','button');
  const input=tile.querySelector('input');input.tabIndex=-1;
@@ -289,7 +301,7 @@ function chip(group,label,act){
  $(group).append(b);b.onclick=()=>{for(const x of $(group).children)x.setAttribute('aria-pressed',String(x===b));act()};return b
 }
 for(const [category,indices] of [['すべて',null],['物語・動物',[10,11,12,13,14,24]],['身近な人',[0,1,2,3,4,5,6,7,8]],['パートナー',[15,16,17,18,19,20,21,22]],['相談役',[9,23]]]){
- chip('filters',category,()=>tiles.forEach((x,i)=>x.hidden=i===25||!!indices&&!indices.includes(i)));
+ chip('filters',category,()=>{selectedGroup=indices;filterPeople()});
 }
 $('filters').firstChild.click();
 for(const [label,trait,voice,reply] of recipeExamples)chip('recipes',label,()=>{for(const [id,value] of [['charTrait',trait],['charVoice',voice]]){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}$('sampleReplyText').textContent=reply;$('characterFit').textContent=label+'の作例'});
